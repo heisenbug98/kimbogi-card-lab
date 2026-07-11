@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>메갈 이형규 EX UR — Holo Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-rarity="royalgold">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header>
+      <a class="brand" href="#">KBG<span>LAB</span></a>
+      <div class="card-switcher" role="group" aria-label="테스트 카드 선택">
+        <button type="button" data-card="kkolchogi">꼴초기 <span>SR</span></button>
+        <button type="button" data-card="evagyu">에바규 <span>UR</span></button>
+        <button type="button" data-card="plant">식물혁 <span>SR</span></button>
+        <button type="button" data-card="cannon">대포혁 <span>UR</span></button>
+        <button type="button" data-card="hakjunsik">학준식 <span>UR</span></button>
+        <button type="button" data-card="trio">최농협 <span>SR</span></button>
+        <button type="button" data-card="daenohyuk">돼노혁 <span>N</span></button>
+        <button type="button" data-card="brainjingu">뇌진구 <span>UR</span></button>
+        <button type="button" data-card="bulbogyu">불보규 <span>SR</span></button>
+        <button type="button" data-card="megaphantom">메가팬텀 <span>UR</span></button>
+        <button type="button" data-card="infernohakmin">인페르노 X <span>N</span></button>
+        <button type="button" data-card="yoohyun">유우현 <span>UR</span></button>
+        <button type="button" data-card="minjisung">민지성 <span>UR</span></button>
+        <button type="button" data-card="yangjinsu">양진수 <span>SR</span></button>
+        <button type="button" data-card="leehyunggyu" class="is-selected">이형규 <span>UR</span></button>
+      </div>
+      <div class="status"><i></i> <span id="statusText">UR CROWN ACTIVE</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow" id="eyebrow">KIMBOGI CARD LAB / KBG-UR 016</p>
+        <h1><span id="cardTitle">메갈 이형규 EX</span> <em id="rarityTitle">UR</em></h1>
+        <p class="lead">카드 위에서 마우스를 천천히 움직여 보세요.<br />기울기와 빛의 방향이 함께 반응합니다.</p>
+        <div class="specs">
+          <div><span>RARITY</span><strong id="rarityValue">ULTRA RARE</strong></div>
+          <div><span>FOIL</span><strong id="foilValue">ROYAL GOLD STARBURST</strong></div>
+          <div><span>SET</span><strong id="setValue">KBG-01</strong></div>
+        </div>
+      </section>
+
+      <section class="card-stage" aria-label="홀로그램 카드 실험">
+        <div class="aura"></div>
+        <div class="card-wrap" id="cardWrap">
+          <article class="card" id="card" tabindex="0" aria-label="마우스로 기울일 수 있는 홀로그램 카드">
+            <img id="cardImage" src="./assets/mega-leehyunggyu-ex-ur.png" alt="메갈 이형규 EX UR 카드" draggable="false" />
+            <div class="foil foil-spectrum" aria-hidden="true"></div>
+            <div class="foil foil-lines" aria-hidden="true"></div>
+            <div class="texture-grain" aria-hidden="true"></div>
+            <div class="glare" aria-hidden="true"></div>
+            <div class="sparkles" aria-hidden="true"></div>
+            <div class="card-edge" aria-hidden="true"></div>
+          </article>
+        </div>
+        <p class="gesture"><span>↖</span> MOVE TO REVEAL <span>↗</span></p>
+      </section>
+    </main>
+
+    <footer>
+      <span>정관지 TCG · EXPERIMENT 01</span>
+      <button type="button" id="resetButton">RESET LIGHT</button>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
