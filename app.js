@@ -1,4 +1,5 @@
 const card = document.querySelector("#card");
+const cardWrap = document.querySelector("#cardWrap");
 const cardImage = document.querySelector("#cardImage");
 const resetButton = document.querySelector("#resetButton");
 const switchButtons = document.querySelectorAll("[data-card]");
@@ -188,6 +189,9 @@ let targetX = 0.5;
 let targetY = 0.5;
 let currentX = 0.5;
 let currentY = 0.5;
+let activePointerId = null;
+let interactionRect = null;
+let touchResetTimer;
 
 function render() {
   currentX += (targetX - currentX) * 0.16;
@@ -217,19 +221,76 @@ function render() {
   }
 }
 
-function updateTarget(event) {
-  const rect = card.getBoundingClientRect();
-  targetX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-  targetY = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+function updateTargetAt(clientX, clientY, rect = cardWrap.getBoundingClientRect()) {
+  targetX = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  targetY = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
   card.classList.add("is-active");
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(render);
 }
 
+function handlePointerDown(event) {
+  if (event.pointerType === "mouse" || !event.isPrimary || activePointerId !== null) return;
+
+  activePointerId = event.pointerId;
+  interactionRect = cardWrap.getBoundingClientRect();
+  clearTimeout(touchResetTimer);
+  card.classList.add("is-touching");
+
+  try {
+    card.setPointerCapture(event.pointerId);
+  } catch {
+    // Some older mobile browsers do not expose pointer capture.
+  }
+
+  if (event.cancelable) event.preventDefault();
+  updateTargetAt(event.clientX, event.clientY, interactionRect);
+}
+
+function handlePointerMove(event) {
+  if (event.pointerType === "mouse") {
+    updateTargetAt(event.clientX, event.clientY);
+    return;
+  }
+
+  if (event.pointerId !== activePointerId) return;
+  if (event.cancelable) event.preventDefault();
+  updateTargetAt(event.clientX, event.clientY, interactionRect);
+}
+
+function finishTouch(event) {
+  if (event.pointerType === "mouse" || event.pointerId !== activePointerId) return;
+
+  if (event.cancelable) event.preventDefault();
+  card.classList.remove("is-touching");
+  const pointerId = activePointerId;
+  activePointerId = null;
+  interactionRect = null;
+
+  try {
+    if (card.hasPointerCapture(pointerId)) card.releasePointerCapture(pointerId);
+  } catch {
+    // Releasing an already-lost capture is harmless.
+  }
+
+  touchResetTimer = window.setTimeout(resetCard, 420);
+}
+
+function handleLostPointerCapture(event) {
+  if (event.pointerId === activePointerId) finishTouch(event);
+}
+
+function handlePointerLeave(event) {
+  if (event.pointerType === "mouse") resetCard();
+}
+
 function resetCard() {
+  clearTimeout(touchResetTimer);
+  activePointerId = null;
+  interactionRect = null;
   targetX = 0.5;
   targetY = 0.5;
-  card.classList.remove("is-active");
+  card.classList.remove("is-active", "is-touching");
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(render);
 }
@@ -269,9 +330,12 @@ function selectCard(key) {
   resetCard();
 }
 
-card.addEventListener("pointermove", updateTarget);
-card.addEventListener("pointerleave", resetCard);
-card.addEventListener("pointercancel", resetCard);
+card.addEventListener("pointerdown", handlePointerDown, { passive: false });
+card.addEventListener("pointermove", handlePointerMove, { passive: false });
+card.addEventListener("pointerup", finishTouch);
+card.addEventListener("pointerleave", handlePointerLeave);
+card.addEventListener("pointercancel", finishTouch);
+card.addEventListener("lostpointercapture", handleLostPointerCapture);
 card.addEventListener("focus", () => card.classList.add("is-active"));
 card.addEventListener("blur", resetCard);
 resetButton.addEventListener("click", resetCard);
