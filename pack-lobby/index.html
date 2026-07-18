@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="김보기, 혁, 이형규, 보이드 카드팩을 선택하고 친구 카드 개봉을 시작하세요." />
+    <meta name="theme-color" content="#050407" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="KBG Booster Vault" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'" />
+    <meta property="og:title" content="KBG Booster Vault" />
+    <meta property="og:description" content="원하는 친구 카드팩을 골라 시네마틱 개봉실로 입장하세요." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KBG Friend Card Lab" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://heisenbug98.github.io/kimbogi-card-lab/assets/thumbs/kkolchogi-sr.webp" />
+    <meta property="og:image:alt" content="KBG 김보기 올스타 카드팩" />
+    <meta property="og:url" content="https://heisenbug98.github.io/kimbogi-card-lab/pack-lobby/" />
+    <meta name="twitter:card" content="summary" />
+    <title>KBG BOOSTER VAULT — 팩 선택</title>
+    <link rel="canonical" href="https://heisenbug98.github.io/kimbogi-card-lab/pack-lobby/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Noto+Sans+KR:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css?v=lobby-quality-9" />
+  </head>
+  <body data-pack="kimbogi">
+    <noscript>카드팩을 선택하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+    <main class="vault-shell">
+      <header class="vault-topbar">
+        <a class="vault-brand" href="../" aria-label="KBG 카드 연구소로 이동">
+          <span class="brand-mark">KBG</span>
+          <span><b>BOOSTER VAULT</b><small>FRIEND CARD ARCHIVE</small></span>
+        </a>
+
+        <div class="vault-counter" aria-label="선택한 팩 번호">
+          <small>SELECTED PACK</small>
+          <b><span id="packNumber">01</span> / <span id="packTotal">04</span></b>
+        </div>
+
+        <nav class="top-actions" aria-label="빠른 메뉴">
+          <button class="offline-action" id="offlinePackButton" type="button" hidden aria-label="현재 카드 전체를 오프라인용으로 저장">
+            <span>오프라인</span><b id="offlinePackState">준비</b>
+          </button>
+          <a class="archive-count" id="archiveLink" href="../pack-opening/?pack=kimbogi&amp;collection=1">보관함 <b id="ownedCount">0</b></a>
+          <a href="../">HOLO LAB</a>
+        </nav>
+      </header>
+
+      <section class="vault-main">
+        <span class="vault-grid" aria-hidden="true"></span>
+        <span class="vault-beam" aria-hidden="true"></span>
+        <span class="vault-orbit vault-orbit-one" aria-hidden="true"></span>
+        <span class="vault-orbit vault-orbit-two" aria-hidden="true"></span>
+
+        <section class="pack-info" aria-labelledby="packTitle">
+          <p class="eyebrow"><i></i><span id="packSeries">KBG ORIGINAL SERIES</span></p>
+          <h1 id="packTitle">김보기<br />올스타</h1>
+          <p class="pack-description" id="packDescription">지금까지 만든 친구 카드가 전부 출격하는 기본 컬렉션 팩.</p>
+
+          <div class="feature-card">
+            <small>FEATURED SIGNAL</small>
+            <b id="featuredName">전체 친구 픽업</b>
+            <span id="featuredCopy">N · SR · UR 15종 수록</span>
+          </div>
+
+          <dl class="pack-rules">
+            <div><dt>PACK</dt><dd id="packCountRule"><b>5</b> CARDS</dd></div>
+            <div><dt>GUARANTEE</dt><dd id="guaranteeRule"><b>SR+</b> 1 CARD</dd></div>
+            <div><dt>UR UPGRADE</dt><dd id="upgradeRule"><b>15%</b> FINAL SLOT</dd></div>
+          </dl>
+
+          <details class="odds-disclosure" id="oddsDisclosure">
+            <summary><span>DROP RATE</span><b>등급별 출현 확률</b><i aria-hidden="true">＋</i></summary>
+            <div class="odds-grid" id="oddsGrid"></div>
+          </details>
+        </section>
+
+        <section class="pack-stage" id="packStage" tabindex="0" aria-label="선택한 카드팩. 좌우 방향키나 스와이프로 다른 팩을 선택할 수 있습니다.">
+          <button class="stage-arrow stage-arrow-left" id="previousPack" type="button" aria-label="이전 팩">←</button>
+          <button class="stage-arrow stage-arrow-right" id="nextPack" type="button" aria-label="다음 팩">→</button>
+
+          <span class="pack-halo" aria-hidden="true"></span>
+          <span class="pack-platform" aria-hidden="true"><i></i><b></b></span>
+
+          <article class="booster" id="booster" aria-hidden="true">
+            <span class="booster-depth"></span>
+            <span class="booster-body">
+              <img id="packArtwork" src="../assets/thumbs/kkolchogi-sr.webp" alt="" draggable="false" decoding="async" />
+              <i class="art-shade"></i>
+              <i class="foil-sweep"></i>
+              <i class="foil-grain"></i>
+              <i class="crimp crimp-top"></i>
+              <i class="crimp crimp-bottom"></i>
+              <span class="booster-copy">
+                <small id="packMicro">KIMBOGI COLLECTION</small>
+                <b id="packMark">KBG</b>
+                <em id="packTagline">WHO'S NEXT?</em>
+                <i>5 FRIEND CARDS</i>
+              </span>
+            </span>
+          </article>
+
+          <p class="swipe-guide"><i></i><span>좌우로 넘겨 팩 선택</span></p>
+        </section>
+
+        <aside class="pack-selector" aria-labelledby="selectorTitle">
+          <header>
+            <span><small>AVAILABLE BOOSTERS</small><b id="selectorTitle">봉인된 세계</b></span>
+            <em id="packListCount">04</em>
+          </header>
+          <div class="pack-tabs" id="packTabs" role="listbox" aria-label="카드팩 목록"></div>
+        </aside>
+      </section>
+
+      <footer class="launch-dock">
+        <span class="dock-signal"><i></i><span><small>VAULT CONNECTION</small><b id="dockPackName">김보기 올스타 선택됨</b></span></span>
+        <a class="launch-button" id="launchButton" href="../pack-opening/?pack=kimbogi">
+          <span><small>ENTER REVEAL CHAMBER</small><b id="launchLabel">김보기 팩 열기</b></span><i>→</i>
+        </a>
+      </footer>
+    </main>
+
+    <p class="sr-only" id="liveMessage" aria-live="polite"></p>
+    <script src="../catalog.js?v=6"></script>
+    <script src="../sw-register.js?v=8"></script>
+    <script src="./app.js?v=lobby-quality-10"></script>
+  </body>
+</html>

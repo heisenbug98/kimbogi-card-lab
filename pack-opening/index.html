@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="KBG 친구 카드팩을 열고 SR·UR 카드의 시네마틱 공개 연출을 체험하세요." />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="KBG Walkout" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'" />
+    <meta property="og:title" content="KBG Walkout" />
+    <meta property="og:description" content="카드팩을 열고 친구 카드의 레어 공개 장면을 직접 완성해 보세요." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KBG Friend Card Lab" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://heisenbug98.github.io/kimbogi-card-lab/assets/optimized/mega-phantom-ex-ur.webp" />
+    <meta property="og:image:alt" content="KBG 친구 카드 UR 워크아웃" />
+    <meta property="og:url" content="https://heisenbug98.github.io/kimbogi-card-lab/pack-opening/" />
+    <meta name="twitter:card" content="summary" />
+    <title>KBG WALKOUT — 친구 카드 입장식</title>
+    <link rel="canonical" href="https://heisenbug98.github.io/kimbogi-card-lab/pack-opening/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Noto+Sans+KR:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css?v=opening-quality-10" />
+  </head>
+  <body data-rarity="UR" data-phase="ready" data-flow="pack">
+    <noscript>카드팩을 개봉하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+    <main class="cinema-shell">
+      <h1 class="sr-only" id="pageTitle">KBG 친구 카드팩 개봉</h1>
+      <header class="top-hud">
+        <a class="brand" id="packLobbyBrand" href="../pack-lobby/" aria-label="팩 선택 로비로 돌아가기">
+          <span class="brand-shield">KBG</span>
+          <span><b>WALKOUT</b><small>FRIEND CARD REVEAL PROTOCOL</small></span>
+        </a>
+
+        <div class="protocol" role="progressbar" aria-label="개봉 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="protocol-label">REVEAL SEQUENCE</span>
+          <div class="protocol-track" id="protocolTrack" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <strong id="protocolValue">00%</strong>
+        </div>
+
+        <div class="live-status"><i></i><span>CHAMBER</span><b>ONLINE</b></div>
+      </header>
+
+      <section class="action-surface" id="actionSurface" aria-label="카드팩 개봉 화면">
+        <button class="cinema-tap" id="cinemaTap" type="button" aria-label="카드팩 개봉 시작"></button>
+        <span class="tunnel" aria-hidden="true">
+          <i class="tunnel-wall tunnel-wall-left"></i>
+          <i class="tunnel-wall tunnel-wall-right"></i>
+          <i class="ceiling-light ceiling-light-1"></i>
+          <i class="ceiling-light ceiling-light-2"></i>
+          <i class="ceiling-light ceiling-light-3"></i>
+          <i class="floor-line floor-line-1"></i>
+          <i class="floor-line floor-line-2"></i>
+          <i class="floor-line floor-line-3"></i>
+          <i class="floor-line floor-line-4"></i>
+        </span>
+
+        <span class="ambient-grid" aria-hidden="true"></span>
+        <span class="portal" aria-hidden="true">
+          <i class="portal-door"></i>
+          <i class="portal-core"></i>
+          <i class="portal-ring portal-ring-one"></i>
+          <i class="portal-ring portal-ring-two"></i>
+        </span>
+
+        <span class="pack-scene" aria-hidden="true">
+          <span class="pack-shadow"></span>
+          <span class="pack pack-half pack-half-left"></span>
+          <span class="pack pack-half pack-half-right"></span>
+          <span class="pack-label">
+            <small id="packCollectionLabel">KIMBOGI COLLECTION</small>
+            <b id="packMark">KBG</b>
+            <em id="packTagline">WHO'S NEXT?</em>
+            <i id="packCardCount">5 FRIEND CARDS</i>
+          </span>
+          <span class="pack-seal"></span>
+          <span class="tap-target"><i></i><b>TOUCH</b></span>
+        </span>
+
+        <span class="walker" id="walker" aria-hidden="true">
+          <i class="walker-art"></i>
+          <i class="walker-scan"></i>
+          <i class="walker-rim"></i>
+          <i class="walker-floor"></i>
+        </span>
+
+        <span class="intel-panel" id="intelPanel" aria-hidden="true">
+          <span class="intel-heading"><i></i> TARGET ANALYSIS</span>
+          <span class="intel-row intel-row-1"><small>TYPE 01</small><b id="hintOne">기밀 정보</b><i></i></span>
+          <span class="intel-row intel-row-2"><small>SKILL 02</small><b id="hintTwo">분석 중</b><i></i></span>
+          <span class="intel-row intel-row-3"><small>SIGNAL 03</small><b id="hintThree">접근 금지</b><i></i></span>
+        </span>
+
+        <span class="rarity-lock" id="rarityLock" aria-hidden="true">
+          <small>RARITY SIGNAL LOCKED</small>
+          <b id="rarityGlyph">UR</b>
+          <span class="rarity-meter"><i></i></span>
+          <em id="rarityWord">ULTRA RARE</em>
+        </span>
+
+        <span class="reveal-scene" id="revealScene" aria-hidden="true">
+          <span class="card-monolith"></span>
+          <span class="stage-rare-energy" aria-hidden="true">
+            <i class="stage-energy-aura"></i>
+            <i class="stage-energy-spokes"></i>
+            <i class="stage-energy-ring stage-energy-ring-one"></i>
+            <i class="stage-energy-ring stage-energy-ring-two"></i>
+            <i class="stage-energy-sparks"></i>
+          </span>
+          <span class="card-frame" id="cardFrame">
+            <img id="revealedCard" alt="" aria-hidden="true" />
+            <i class="card-foil"></i>
+            <i class="card-glare"></i>
+            <i class="card-grain"></i>
+            <span class="acquire-badge" id="acquireBadge" hidden>
+              <small id="acquireKicker">FIRST DROP</small>
+              <b id="acquireValue">NEW</b>
+            </span>
+          </span>
+          <span class="fakeout-rank" id="fakeoutRank" aria-hidden="true" hidden><small>RARITY LOCK</small><b>N</b><em>SIGNAL STABLE</em></span>
+          <span class="fakeout-crack" aria-hidden="true">
+            <span class="crack-lines">
+              <i style="--a:-164deg;--l:42%"></i><i style="--a:-121deg;--l:48%"></i>
+              <i style="--a:-77deg;--l:39%"></i><i style="--a:-29deg;--l:47%"></i>
+              <i style="--a:17deg;--l:44%"></i><i style="--a:61deg;--l:46%"></i>
+              <i style="--a:108deg;--l:41%"></i><i style="--a:151deg;--l:45%"></i>
+            </span>
+            <span class="crack-shards"><i></i><i></i><i></i><i></i></span>
+          </span>
+          <span class="reveal-copy">
+            <small id="resultSeries">KBG ULTRA WALKOUT</small>
+            <b id="resultName">뇌진구 EX</b>
+            <em id="resultFlavor">대나무헬리콥터가 감지되었습니다.</em>
+          </span>
+        </span>
+
+        <section class="card-spread" id="cardSpread" aria-labelledby="spreadTitle" aria-hidden="true">
+          <header class="spread-heading">
+            <span><small>KBG BOOSTER CONTENT</small><b id="spreadTitle">카드를 한 장씩 확인하세요</b></span>
+            <span class="remaining-count"><small>UNREVEALED</small><b id="remainingCount">5 / 5</b></span>
+          </header>
+          <div class="card-grid" id="cardGrid"></div>
+          <p class="spread-guide" id="spreadGuide"><i></i> 궁금한 카드를 터치하면 공개됩니다.</p>
+        </section>
+
+        <section class="pack-summary" id="packSummary" aria-labelledby="summaryTitle" aria-hidden="true">
+          <header class="summary-heading">
+            <small>PACK OPEN COMPLETE</small>
+            <h2 id="summaryTitle">이번 팩에서 획득한 카드</h2>
+            <p id="summarySaveStatus" role="status">5장의 카드가 기기 내 보관함에 저장되었습니다.</p>
+          </header>
+          <div class="summary-cards" id="summaryCards"></div>
+          <div class="summary-stats">
+            <span><small>이번 팩 최고 등급</small><b id="bestRarity">SR</b></span>
+            <span><small>보유 카드</small><b id="ownedTotal">0장</b></span>
+            <span><small>서로 다른 카드</small><b id="ownedUnique">0종</b></span>
+          </div>
+          <div class="summary-actions">
+            <button id="openAgainButton" type="button">같은 팩 다시 열기</button>
+            <button id="summaryCollectionButton" type="button">내 보관함 보기</button>
+          </div>
+        </section>
+
+        <aside class="collection-panel" id="collectionPanel" role="dialog" aria-modal="true" aria-labelledby="collectionTitle" aria-hidden="true">
+          <header>
+            <span><small>LOCAL CARD ARCHIVE</small><b id="collectionTitle">내 카드 보관함</b></span>
+            <span class="collection-actions">
+              <button id="exportCollectionButton" type="button">백업 저장</button>
+              <button class="collection-import" id="importCollectionButton" type="button">백업 불러오기</button>
+              <input id="importCollectionInput" type="file" accept="application/json,.json" />
+              <button id="closeCollectionButton" type="button" aria-label="보관함 닫기">닫기</button>
+            </span>
+          </header>
+          <div class="collection-overview">
+            <span><small>OWNED</small><b id="collectionOwned">0장</b></span>
+            <span><small>DISCOVERED</small><b id="collectionCompletion">0 / 15종</b></span>
+            <span><small>PACKS OPENED</small><b id="collectionPacks">0팩</b></span>
+            <p id="emptyCollection">아직 보유한 카드가 없습니다. 첫 팩을 열어보세요.</p>
+          </div>
+          <div class="collection-grid" id="collectionGrid"></div>
+        </aside>
+
+        <span class="event-overlay" id="eventOverlay" aria-hidden="true">
+          <i class="event-rays"></i>
+          <span class="event-titlecard">
+            <small id="eventEyebrow">SPECIAL PACK DETECTED</small>
+            <b id="eventTitle">GOD PACK</b>
+            <em id="eventSubtitle">ALL 5 CARDS ARE SR OR HIGHER</em>
+            <span class="event-count" id="eventCount">5 / 5</span>
+          </span>
+        </span>
+
+        <span class="shockwave" aria-hidden="true"></span>
+        <span class="screen-flash" aria-hidden="true"></span>
+        <span class="scanline" aria-hidden="true"></span>
+        <span class="particles" id="particles" aria-hidden="true"></span>
+
+        <span class="scene-caption">
+          <small id="phaseCode">PROTOCOL 00 / STANDBY</small>
+          <b id="phaseTitle">친구 카드 입장식</b>
+          <em id="phaseDescription">팩을 터치하면 정체 분석을 시작합니다.</em>
+          <span class="next-cue" id="nextCue"><i></i><strong>화면을 터치</strong></span>
+        </span>
+      </section>
+
+      <footer class="control-deck">
+        <div class="rarity-picker" role="group" aria-label="연출 등급 선택">
+          <span>DEMO RARITY</span>
+          <button type="button" data-mode="random" class="is-selected" aria-pressed="true">랜덤</button>
+          <button type="button" data-mode="N" aria-pressed="false">N</button>
+          <button type="button" data-mode="SR" aria-pressed="false">SR</button>
+          <button type="button" data-mode="UR" aria-pressed="false">UR</button>
+        </div>
+        <div class="deck-actions">
+          <button id="soundToggle" type="button" aria-pressed="true">SOUND ON</button>
+          <button id="eventModeButton" type="button" aria-label="팩 이벤트 테스트 모드 변경">EVENT · RANDOM</button>
+          <button id="resetButton" type="button">처음부터</button>
+          <button id="collectionButton" type="button">보관함 <b id="collectionBadge">0</b></button>
+          <a id="packLobbyLink" href="../pack-lobby/">팩 선택</a>
+          <a href="../">카드 연구소</a>
+        </div>
+      </footer>
+    </main>
+
+    <p class="sr-only" id="liveMessage" aria-live="polite"></p>
+    <script src="../catalog.js?v=6"></script>
+    <script src="./app.js?v=opening-quality-14"></script>
+    <script src="../sw-register.js?v=8"></script>
+  </body>
+</html>
